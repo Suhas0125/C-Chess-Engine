@@ -233,7 +233,7 @@ int Negamax(Board *board,
         // We still probe it so we can extract the 'ttMove' for move ordering,
         // but we MUST evaluate the root to guarantee we return a move to the GUI!
         if (ply > 0) {
-            return ttScore; 
+            return ttScore;
         }
     }
     // ------------------------------------
