@@ -12,6 +12,7 @@
 #include "history.h"
 #include "tt.h"
 #include "time_utils.h"
+#include "zobrist.h"
 
 #define INPUT_BUFFER_SIZE 2048
 
@@ -58,11 +59,13 @@ static void ParsePosition(char *command, Board *board, History *history) {
 
     if (strncmp(current, "startpos", 8) == 0) {
         Board_FromFEN(board, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+        board->hashKey = Zobrist_GenerateKey(board);
         History_Init(history);
         current += 8;
     } else if (strncmp(current, "fen", 3) == 0) {
         current += 4; // Skip "fen "
         Board_FromFEN(board, current);
+        board->hashKey = Zobrist_GenerateKey(board);
         History_Init(history);
         
         while (*current && strncmp(current, "moves", 5) != 0) {
@@ -95,6 +98,9 @@ static void ParseGo(char *command, Board *board, History *history) {
     if ((ptr = strstr(command, "winc")) != NULL) winc = atoi(ptr + 5);
     if ((ptr = strstr(command, "binc")) != NULL) binc = atoi(ptr + 5);
 
+    long long movetime = -1;
+    if((ptr = strstr(command, "movetime")) != NULL) movetime = atoi(ptr+9);
+    
     long long allottedTime = -1;
 
     // Calculate time to think (Time remaining / 30) + (increment / 2)
@@ -106,6 +112,8 @@ static void ParseGo(char *command, Board *board, History *history) {
     
     // Safety buffer to prevent timeout
     if (allottedTime > 50) allottedTime -= 50;
+
+    if(movetime > 0) allottedTime = movetime;
 
     // Pass the calculated time to the search function
     SearchResult result = SearchBestMove(board, history, depth, allottedTime);

@@ -16,3 +16,10 @@ run:
 
 clean:
 	del $(OUT)
+
+
+ENGINE_SRC = $(filter engine/%.c,$(SRC))
+UCI_OUT = chess_uci.exe
+
+uci:
+	$(CC) main_uci.c $(ENGINE_SRC) -o $(UCI_OUT)

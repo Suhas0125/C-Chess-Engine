@@ -4,3 +4,9 @@ game.exe
 *.obj
 *.out
 w64DevKit/
+chess_uci.exe
+data/chroma/
+.env
+__pycache__/
+*.pyc
+.venv/
