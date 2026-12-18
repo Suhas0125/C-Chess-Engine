@@ -4,9 +4,9 @@
             "name": "Win64",
             "includePath": [
                 "${workspaceFolder}/**",
-                "C:/Users/Suhas Gundla/OneDrive/Desktop/Coding/DevTools/Raylib/include"
+                "C:/Coding/DevTools/Raylib/include"
             ],
-            "compilerPath": "C:/Users/Suhas Gundla/OneDrive/Desktop/Coding/DevTools/w64DevKit/w64devkit/bin/gcc.exe",
+            "compilerPath": "C:/Coding/DevTools/w64DevKit/w64devkit/bin/gcc.exe",
             "cStandard": "c11",
             "intelliSenseMode": "windows-gcc-x64"
         }

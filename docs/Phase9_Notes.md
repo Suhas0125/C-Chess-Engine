@@ -92,3 +92,25 @@ Known limitations, to handle in the Python wrapper:
 - `search.c` prints `==== ITERATIVE DEEPENING ====` banner lines to stdout, so the parser must ignore every line that is not `info` or `bestmove`.
 
 ---
+
+## Step 9.1c - Git Housekeeping
+
+### Goal
+Keep build artifacts and upcoming Python-side files out of version control, and commit Step 9.1.
+
+### Files Modified / Created
+```
+C_Chess_Engine/
+├── .gitignore               (Modified)
+└── docs/
+    └── Phase9_Notes.md      (New)
+```
+
+### Features
+- `.gitignore`: added `chess_uci.exe`, `data/chroma/`, `.env`, `__pycache__/`, `*.pyc` and `.venv/`. The vector store, API keys, Python caches and the virtual environment are excluded before any of them exist.
+- Committed Step 9.1 on branch `phase9-rag-coach` as "Phase 9.1: headless UCI build, uci.c hash fix and go movetime".
+
+### Result & Developer Notes
+Before committing, `git status` listed only the intended changes (`.gitignore`, `Makefile`, `engine/uci.c`, `main_uci.c`, `docs/Phase9_Notes.md`), and `chess_uci.exe` was not listed, confirming it is ignored. After the commit the working tree was clean. No bugs in this step.
+
+---
